@@ -1629,12 +1629,13 @@ end;
 function GenerateMemoryHash(hssArry: THashSecuritys; sour: Pointer; Size: NativeInt): TCipherString;
 var
   m64: TMS64;
+  tmp: TPascalString;
 begin
   m64 := TMS64.Create;
   try
     GenerateSequHash(hssArry, sour, Size, m64);
-    umlEncodeStreamBASE64(m64, Result);
-    Result := '(' + Result + ')';
+    umlEncodeStreamBASE64(m64, tmp);
+    Result := '(' + tmp.Text + ')';
   finally
     disposeObject(m64);
   end;
@@ -1668,6 +1669,7 @@ function GeneratePasswordHash(hssArry: THashSecuritys; const passwd: TCipherStri
 var
   buff: TBytes;
   m64: TMS64;
+  tmp:TPascalString;
 begin
   buff := passwd.Bytes;
   m64 := TMS64.Create;
@@ -1686,8 +1688,8 @@ begin
       begin
         GenerateSequHash(hssArry, @buff[0], Length(buff), m64);
       end;
-    umlEncodeStreamBASE64(m64, Result);
-    Result := '(' + Result + ')';
+    umlEncodeStreamBASE64(m64, tmp);
+    Result := '(' + tmp.Text + ')';
   finally
     disposeObject(m64);
     if Length(buff) > 0 then
@@ -1732,6 +1734,7 @@ function GeneratePassword(const ca: TCipherSecurityArray; const passwd: TCipherS
 var
   KeyBuff: TBytes;
   buff: TBytes;
+  tmp:TPascalString;
 begin
   KeyBuff := passwd.Bytes;
   buff := passwd.Bytes;
@@ -1748,8 +1751,8 @@ begin
     end;
 
   SequEncryptCBC(ca, @buff[0], Length(buff), KeyBuff, True, False);
-  umlBase64EncodeBytes(buff, Result);
-  Result := '(' + Result + ')';
+  umlBase64EncodeBytes(buff, tmp);
+  Result := '(' + tmp.Text + ')';
 
   if Length(buff) > 0 then FillPtr(@buff[0], Length(buff), 0);
   if Length(KeyBuff) > 0 then FillPtr(@KeyBuff[0], Length(KeyBuff), 0);
@@ -1798,6 +1801,7 @@ function GeneratePassword(const cs: TCipherSecurity; const passwd: TCipherString
 var
   KeyBuff: TBytes;
   buff: TBytes;
+  tmp:TPascalString;
 begin
   KeyBuff := passwd.Bytes;
   buff := passwd.Bytes;
@@ -1809,8 +1813,8 @@ begin
     end;
 
   SequEncryptCBC(cs, @buff[0], Length(buff), KeyBuff, True, False);
-  umlBase64EncodeBytes(buff, Result);
-  Result := '(' + Result + ')';
+  umlBase64EncodeBytes(buff, tmp);
+  Result := '(' + tmp.Text + ')';
 
   if Length(buff) > 0 then FillPtr(@buff[0], Length(buff), 0);
   if Length(KeyBuff) > 0 then FillPtr(@KeyBuff[0], Length(KeyBuff), 0);

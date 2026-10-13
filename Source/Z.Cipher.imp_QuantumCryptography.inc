@@ -35,6 +35,7 @@ var
   dummy: array [0 .. 0] of Byte;
   pBuff: PByte;
   nBuff: NativeInt;
+  tmp:TPascalString;
 begin
   buff := passwd.Bytes;
   SetLength(cryptBuff, 512 div 8);
@@ -57,8 +58,8 @@ begin
 
   TSHA3.SHAKE256(@cryptBuff[0], pBuff, nBuff, 512);
 
-  umlBase64EncodeBytes(cryptBuff, Result);
-  Result := '(' + Result + ')';
+  umlBase64EncodeBytes(cryptBuff, tmp);
+  Result := '(' + tmp.Text + ')';
 
   { Wipe transient buffers. }
   FillPtr(@cryptBuff[0], Length(cryptBuff), 0);

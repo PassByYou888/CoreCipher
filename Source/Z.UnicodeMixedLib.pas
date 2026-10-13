@@ -667,7 +667,6 @@ function umlBase64Decode(InBuffer: PByte; InSize: Integer; OutBuffer: PByte; var
 procedure umlBase64EncodeBytes(var sour, dest: TBytes); overload; { Base64 encode a TBytes array to another TBytes. }
 procedure umlBase64DecodeBytes(var sour, dest: TBytes); overload; { Base64 decode a TBytes array to another TBytes. }
 
-// typ TPascalString
 procedure umlBase64EncodeBytes(var sour: TBytes; var dest: TPascalString); overload; { Base64 encode a TBytes array to a TPascalString. }
 procedure umlBase64DecodeBytes(const sour: TPascalString; var dest: TBytes); overload; { Base64 decode a TPascalString to a TBytes. }
 procedure umlDecodeLineBASE64(const buffer: TPascalString; var output: TPascalString); overload; { Decode a Base64 string and store result in output TPascalString. }
@@ -679,17 +678,6 @@ procedure umlEncodeStreamBASE64(buffer: TCore_Stream; var output: TPascalString)
 function umlDivisionBase64Text(const buffer: TPascalString; width: Integer; DivisionAsPascalString: Boolean): TPascalString; overload; { Format a Base64 string with line breaks at specified width, optionally as Pascal string literal. }
 function umlTestBase64(const text: TPascalString): Boolean; overload; { Test if a string appears to be valid Base64 (can decode without error). }
 
-// typ TUPascalString
-procedure umlBase64EncodeBytes(var sour: TBytes; var dest: TUPascalString); overload; { Base64 encode a TBytes array to a TUPascalString. }
-procedure umlBase64DecodeBytes(const sour: TUPascalString; var dest: TBytes); overload; { Base64 decode a TUPascalString to a TBytes. }
-procedure umlDecodeLineBASE64(const buffer: TUPascalString; var output: TUPascalString); overload; { Decode a Base64 string and store result in output TUPascalString. }
-procedure umlEncodeLineBASE64(const buffer: TUPascalString; var output: TUPascalString); overload; { Encode a TUPascalString to Base64. }
-function umlDecodeLineBASE64(const buffer: TUPascalString): TUPascalString; overload; { Return decoded Base64 string as TUPascalString. }
-function umlEncodeLineBASE64(const buffer: TUPascalString): TUPascalString; overload; { Return encoded Base64 string. }
-procedure umlDecodeStreamBASE64(const buffer: TUPascalString; output: TCore_Stream); overload; { Decode Base64 from a TUPascalString and write decoded bytes to a stream. }
-procedure umlEncodeStreamBASE64(buffer: TCore_Stream; var output: TUPascalString); overload; { Encode a stream's content to Base64 and return as a string. }
-function umlDivisionBase64Text(const buffer: TUPascalString; width: Integer; DivisionAsPascalString: Boolean): TUPascalString; overload; { Format a Base64 string with line breaks at specified width, optionally as Pascal string literal. }
-function umlTestBase64(const text: TUPascalString): Boolean; overload; { Test if a string appears to be valid Base64 (can decode without error). }
 
 type
   TMD5_Pool = TGenericsList<TMD5>; { TMD5_Pool – generic list of MD5 digests. }
@@ -4221,12 +4209,12 @@ end;
 
 function umlIntToStr(Parameter: Int128): TPascalString;
 begin
-  Result := Parameter.ToString;
+  Result := Parameter.ToString.Text;
 end;
 
 function umlIntToStr(Parameter: UInt128): TPascalString;
 begin
-  Result := Parameter.ToString;
+  Result := Parameter.ToString.Text;
 end;
 
 function umlIntToStr(Parameter: Integer): TPascalString;
@@ -5760,7 +5748,7 @@ begin
   zj.S['host'] := host;
   zj.S['port'] := port;
   zj.S['path'] := path;
-  Result := zj.ToJSONString(True);
+  Result := zj.ToJSONString(True).Text;
   DisposeObject(zj);
 end;
 
@@ -6544,119 +6532,6 @@ begin
 end;
 
 function umlTestBase64(const text: TPascalString): Boolean;
-var
-  sour, dest: TBytes;
-begin
-  sour := text.Bytes;
-  SetLength(dest, 0);
-  try
-      umlBase64DecodeBytes(sour, dest);
-  except
-  end;
-  Result := length(dest) > 0;
-  if Result then
-      SetLength(dest, 0);
-end;
-
-procedure umlBase64EncodeBytes(var sour: TBytes; var dest: TUPascalString);
-var
-  buff: TBytes;
-begin
-  umlBase64EncodeBytes(sour, buff);
-  dest.Bytes := buff;
-end;
-
-procedure umlBase64DecodeBytes(const sour: TUPascalString; var dest: TBytes);
-var
-  buff: TBytes;
-begin
-  buff := sour.Bytes;
-  umlBase64DecodeBytes(buff, dest);
-end;
-
-procedure umlDecodeLineBASE64(const buffer: TUPascalString; var output: TUPascalString);
-var
-  B, nb: TBytes;
-begin
-  B := umlBytesOf(buffer.text);
-  umlBase64DecodeBytes(B, nb);
-  output.text := umlStringOf(nb);
-end;
-
-procedure umlEncodeLineBASE64(const buffer: TUPascalString; var output: TUPascalString);
-var
-  B, nb: TBytes;
-begin
-  B := umlBytesOf(buffer.text);
-  umlBase64EncodeBytes(B, nb);
-  output.text := umlStringOf(nb);
-end;
-
-function umlDecodeLineBASE64(const buffer: TUPascalString): TUPascalString;
-begin
-  umlDecodeLineBASE64(buffer, Result);
-end;
-
-function umlEncodeLineBASE64(const buffer: TUPascalString): TUPascalString;
-begin
-  umlEncodeLineBASE64(buffer, Result);
-end;
-
-procedure umlDecodeStreamBASE64(const buffer: TUPascalString; output: TCore_Stream);
-var
-  B, nb: TBytes;
-  bak: Int64;
-begin
-  B := umlBytesOf(buffer.text);
-  umlBase64DecodeBytes(B, nb);
-  bak := output.Position;
-  output.WriteBuffer(nb[0], length(nb));
-  output.Position := bak;
-end;
-
-procedure umlEncodeStreamBASE64(buffer: TCore_Stream; var output: TUPascalString);
-var
-  B, nb: TBytes;
-  bak: Int64;
-begin
-  bak := buffer.Position;
-
-  buffer.Position := 0;
-  SetLength(B, buffer.Size);
-  buffer.ReadBuffer(B[0], buffer.Size);
-  umlBase64EncodeBytes(B, nb);
-  output := umlStringOf(nb);
-
-  buffer.Position := bak;
-end;
-
-function umlDivisionBase64Text(const buffer: TUPascalString; width: Integer; DivisionAsPascalString: Boolean): TUPascalString;
-var
-  i, n: Integer;
-begin
-  Result := '';
-  n := 0;
-  for i := 1 to buffer.L do
-    begin
-      if (DivisionAsPascalString) and (n = 0) then
-          Result.Append(#39);
-
-      Result.Append(buffer[i]);
-      inc(n);
-      if n >= width - 1 then
-        begin
-          if DivisionAsPascalString then
-              Result.Append(#39 + '+' + #13#10)
-          else
-              Result.Append(#13#10);
-          n := 0;
-        end;
-    end;
-  if DivisionAsPascalString and (n > 0) then
-      Result.Append(#39);
-end;
-
-function umlTestBase64(const text: TUPascalString): Boolean;
 var
   sour, dest: TBytes;
 begin

@@ -300,10 +300,10 @@ type
   PSHA3_384_Digest = ^TSHA3_384_Digest;
   PSHA3_512_Digest = ^TSHA3_512_Digest;
 
-  TSHA3_224_Digest = array [0 .. 224 div 8 - 1] of Byte;
-  TSHA3_256_Digest = array [0 .. 256 div 8 - 1] of Byte;
-  TSHA3_384_Digest = array [0 .. 384 div 8 - 1] of Byte;
-  TSHA3_512_Digest = array [0 .. 512 div 8 - 1] of Byte;
+  TSHA3_224_Digest = array [0 .. (224 div 8) - 1] of Byte;
+  TSHA3_256_Digest = array [0 .. (256 div 8) - 1] of Byte;
+  TSHA3_384_Digest = array [0 .. (384 div 8) - 1] of Byte;
+  TSHA3_512_Digest = array [0 .. (512 div 8) - 1] of Byte;
 
   {
     * LMD custom hash context: 256-byte digest ring, key index, and the
@@ -514,130 +514,130 @@ type
       ckyDynamicKey // csAES256
       );
   public
-    class function AllCipher: TCipherSecurityArray;
+    class function AllCipher: TCipherSecurityArray; static;
 
-    class function Random_Select_Cipher(const arry: TCipherSecurityArray): TCipherSecurity;
+    class function Random_Select_Cipher(const arry: TCipherSecurityArray): TCipherSecurity; static;
 
-    class function NameToHashSecurity(n: TCipherSystemString; var hash: THashSecurity): Boolean;
+    class function NameToHashSecurity(n: TCipherSystemString; var hash: THashSecurity): Boolean; static;
 
-    class function BuffToString(buff: Pointer; Size: NativeInt): TCipherString; overload;
-    class function StringToBuff(const Hex: TCipherString; var Buf; BufSize: Cardinal): Boolean; overload;
+    class function BuffToString(buff: Pointer; Size: NativeInt): TCipherString; overload; static;
+    class function StringToBuff(const Hex: TCipherString; var Buf; BufSize: Cardinal): Boolean; overload; static;
 
-    class procedure HashToString(hash: Pointer; Size: NativeInt; var output: TCipherString); overload;
+    class procedure HashToString(hash: Pointer; Size: NativeInt; var output: TCipherString); overload; static;
 
-    class procedure HashToString(hash: TSHA3_224_Digest; var output: TCipherString); overload;
-    class procedure HashToString(hash: TSHA3_256_Digest; var output: TCipherString); overload;
-    class procedure HashToString(hash: TSHA3_384_Digest; var output: TCipherString); overload;
-    class procedure HashToString(hash: TSHA3_512_Digest; var output: TCipherString); overload;
-    class procedure HashToString(hash: TSHA512Digest; var output: TCipherString); overload;
-    class procedure HashToString(hash: TSHA256Digest; var output: TCipherString); overload;
-    class procedure HashToString(hash: TSHA1Digest; var output: TCipherString); overload;
-    class procedure HashToString(hash: TMD5Digest; var output: TCipherString); overload;
-    class procedure HashToString(hash: TBytes; var output: TCipherString); overload;
-    class procedure HashToString(hash: TBytes; var output: TCipherSystemString); overload;
+    class procedure HashToString(hash: TSHA3_224_Digest; var output: TCipherString); overload; static;
+    class procedure HashToString(hash: TSHA3_256_Digest; var output: TCipherString); overload; static;
+    class procedure HashToString(hash: TSHA3_384_Digest; var output: TCipherString); overload; static;
+    class procedure HashToString(hash: TSHA3_512_Digest; var output: TCipherString); overload; static;
+    class procedure HashToString(hash: TSHA512Digest; var output: TCipherString); overload; static;
+    class procedure HashToString(hash: TSHA256Digest; var output: TCipherString); overload; static;
+    class procedure HashToString(hash: TSHA1Digest; var output: TCipherString); overload; static;
+    class procedure HashToString(hash: TMD5Digest; var output: TCipherString); overload; static;
+    class procedure HashToString(hash: TBytes; var output: TCipherString); overload; static;
+    class procedure HashToString(hash: TBytes; var output: TCipherSystemString); overload; static;
 
-    class function HashToString(hash: TSHA3_224_Digest): TCipherSystemString; overload;
-    class function HashToString(hash: TSHA3_256_Digest): TCipherSystemString; overload;
-    class function HashToString(hash: TSHA3_384_Digest): TCipherSystemString; overload;
-    class function HashToString(hash: TSHA3_512_Digest): TCipherSystemString; overload;
-    class function HashToString(hash: TSHA512Digest): TCipherSystemString; overload;
-    class function HashToString(hash: TSHA256Digest): TCipherSystemString; overload;
-    class function HashToString(hash: TSHA1Digest): TCipherSystemString; overload;
-    class function HashToString(hash: TMD5Digest): TCipherSystemString; overload;
-    class function HashToString(hash: TBytes): TCipherSystemString; overload;
+    class function HashToString(hash: TSHA3_224_Digest): TCipherSystemString; overload; static;
+    class function HashToString(hash: TSHA3_256_Digest): TCipherSystemString; overload; static;
+    class function HashToString(hash: TSHA3_384_Digest): TCipherSystemString; overload; static;
+    class function HashToString(hash: TSHA3_512_Digest): TCipherSystemString; overload; static;
+    class function HashToString(hash: TSHA512Digest): TCipherSystemString; overload; static;
+    class function HashToString(hash: TSHA256Digest): TCipherSystemString; overload; static;
+    class function HashToString(hash: TSHA1Digest): TCipherSystemString; overload; static;
+    class function HashToString(hash: TMD5Digest): TCipherSystemString; overload; static;
+    class function HashToString(hash: TBytes): TCipherSystemString; overload; static;
 
-    class function CompareHash(h1, h2: TSHA3_224_Digest): Boolean; overload;
-    class function CompareHash(h1, h2: TSHA3_256_Digest): Boolean; overload;
-    class function CompareHash(h1, h2: TSHA3_384_Digest): Boolean; overload;
-    class function CompareHash(h1, h2: TSHA3_512_Digest): Boolean; overload;
-    class function CompareHash(h1, h2: TSHA512Digest): Boolean; overload;
-    class function CompareHash(h1, h2: TSHA256Digest): Boolean; overload;
-    class function CompareHash(h1, h2: TSHA1Digest): Boolean; overload;
-    class function CompareHash(h1, h2: TMD5Digest): Boolean; overload;
-    class function CompareHash(h1, h2: Pointer; Size: NativeInt): Boolean; overload;
-    class function CompareHash(h1, h2: TBytes): Boolean; overload;
+    class function CompareHash(h1, h2: TSHA3_224_Digest): Boolean; overload; static;
+    class function CompareHash(h1, h2: TSHA3_256_Digest): Boolean; overload; static;
+    class function CompareHash(h1, h2: TSHA3_384_Digest): Boolean; overload; static;
+    class function CompareHash(h1, h2: TSHA3_512_Digest): Boolean; overload; static;
+    class function CompareHash(h1, h2: TSHA512Digest): Boolean; overload; static;
+    class function CompareHash(h1, h2: TSHA256Digest): Boolean; overload; static;
+    class function CompareHash(h1, h2: TSHA1Digest): Boolean; overload; static;
+    class function CompareHash(h1, h2: TMD5Digest): Boolean; overload; static;
+    class function CompareHash(h1, h2: Pointer; Size: NativeInt): Boolean; overload; static;
+    class function CompareHash(h1, h2: TBytes): Boolean; overload; static;
 
-    class function CompareKey(k1, k2: TCipherKeyBuffer): Boolean; overload;
+    class function CompareKey(k1, k2: TCipherKeyBuffer): Boolean; overload; static;
 
-    class function GenerateSHA3_224Hash(sour: Pointer; Size: NativeInt): TSHA3_224_Digest;
-    class function GenerateSHA3_256Hash(sour: Pointer; Size: NativeInt): TSHA3_256_Digest;
-    class function GenerateSHA3_384Hash(sour: Pointer; Size: NativeInt): TSHA3_384_Digest;
-    class function GenerateSHA3_512Hash(sour: Pointer; Size: NativeInt): TSHA3_512_Digest;
-    class function GenerateSHA512Hash(sour: Pointer; Size: NativeInt): TSHA512Digest;
-    class function GenerateSHA256Hash(sour: Pointer; Size: NativeInt): TSHA256Digest;
-    class function GenerateSHA1Hash(sour: Pointer; Size: NativeInt): TSHA1Digest;
-    class function GenerateMD5Hash(sour: Pointer; Size: NativeInt): TMD5Digest;
-    class procedure GenerateMDHash(sour: Pointer; Size: NativeInt; OutHash: Pointer; HashSize: NativeInt);
+    class function GenerateSHA3_224Hash(sour: Pointer; Size: NativeInt): TSHA3_224_Digest; static;
+    class function GenerateSHA3_256Hash(sour: Pointer; Size: NativeInt): TSHA3_256_Digest; static;
+    class function GenerateSHA3_384Hash(sour: Pointer; Size: NativeInt): TSHA3_384_Digest; static;
+    class function GenerateSHA3_512Hash(sour: Pointer; Size: NativeInt): TSHA3_512_Digest; static;
+    class function GenerateSHA512Hash(sour: Pointer; Size: NativeInt): TSHA512Digest; static;
+    class function GenerateSHA256Hash(sour: Pointer; Size: NativeInt): TSHA256Digest; static;
+    class function GenerateSHA1Hash(sour: Pointer; Size: NativeInt): TSHA1Digest; static;
+    class function GenerateMD5Hash(sour: Pointer; Size: NativeInt): TMD5Digest; static;
+    class procedure GenerateMDHash(sour: Pointer; Size: NativeInt; OutHash: Pointer; HashSize: NativeInt); static;
 
-    class procedure GenerateHashByte(hs: THashSecurity; sour: Pointer; Size: NativeInt; var output: TBytes);
-    class function GenerateHashString(hs: THashSecurity; sour: Pointer; Size: NativeInt): TCipherString;
+    class procedure GenerateHashByte(hs: THashSecurity; sour: Pointer; Size: NativeInt; var output: TBytes); static;
+    class function GenerateHashString(hs: THashSecurity; sour: Pointer; Size: NativeInt): TCipherString; static;
 
-    class function BufferToHex(const Buf; BufSize: Cardinal): TCipherString;
-    class function HexToBuffer(const Hex: TCipherString; var Buf; BufSize: Cardinal): Boolean;
+    class function BufferToHex(const Buf; BufSize: Cardinal): TCipherString; static;
+    class function HexToBuffer(const Hex: TCipherString; var Buf; BufSize: Cardinal): Boolean; static;
 
-    class function CopyKey(const k: TCipherKeyBuffer): TCipherKeyBuffer;
+    class function CopyKey(const k: TCipherKeyBuffer): TCipherKeyBuffer; static;
 
-    class procedure GenerateNoneKey(var output: TCipherKeyBuffer);
-    class procedure GenerateKey64(const s: TCipherString; var output: TCipherKeyBuffer); overload;
-    class procedure GenerateKey64(sour: Pointer; Size: NativeInt; var output: TCipherKeyBuffer); overload;
-    class procedure GenerateKey128(const s: TCipherString; var output: TCipherKeyBuffer); overload;
-    class procedure GenerateKey128(sour: Pointer; Size: NativeInt; var output: TCipherKeyBuffer); overload;
-    class procedure GenerateKey256(const s: TCipherString; var output: TCipherKeyBuffer); overload;
-    class procedure GenerateKey256(sour: Pointer; Size: NativeInt; var output: TCipherKeyBuffer); overload;
-    class procedure Generate3Key64(const s: TCipherString; var output: TCipherKeyBuffer); overload;
-    class procedure Generate3Key64(sour: Pointer; Size: NativeInt; var output: TCipherKeyBuffer); overload;
-    class procedure Generate2IntKey(const s: TCipherString; var output: TCipherKeyBuffer); overload;
-    class procedure Generate2IntKey(sour: Pointer; Size: NativeInt; var output: TCipherKeyBuffer); overload;
-    class procedure GenerateIntKey(const s: TCipherString; var output: TCipherKeyBuffer); overload;
-    class procedure GenerateIntKey(sour: Pointer; Size: NativeInt; var output: TCipherKeyBuffer); overload;
-    class procedure GenerateBytesKey(const s: TCipherString; KeySize: DWORD; var output: TCipherKeyBuffer); overload;
-    class procedure GenerateBytesKey(sour: Pointer; Size, KeySize: DWORD; var output: TCipherKeyBuffer); overload;
-    class procedure GenerateKey64(const k: TKey64; var output: TCipherKeyBuffer); overload;
-    class procedure GenerateKey128(const k1, k2: TKey64; var output: TCipherKeyBuffer); overload;
+    class procedure GenerateNoneKey(var output: TCipherKeyBuffer); static;
+    class procedure GenerateKey64(const s: TCipherString; var output: TCipherKeyBuffer); overload; static;
+    class procedure GenerateKey64(sour: Pointer; Size: NativeInt; var output: TCipherKeyBuffer); overload; static;
+    class procedure GenerateKey128(const s: TCipherString; var output: TCipherKeyBuffer); overload; static;
+    class procedure GenerateKey128(sour: Pointer; Size: NativeInt; var output: TCipherKeyBuffer); overload; static;
+    class procedure GenerateKey256(const s: TCipherString; var output: TCipherKeyBuffer); overload; static;
+    class procedure GenerateKey256(sour: Pointer; Size: NativeInt; var output: TCipherKeyBuffer); overload; static;
+    class procedure Generate3Key64(const s: TCipherString; var output: TCipherKeyBuffer); overload; static;
+    class procedure Generate3Key64(sour: Pointer; Size: NativeInt; var output: TCipherKeyBuffer); overload; static;
+    class procedure Generate2IntKey(const s: TCipherString; var output: TCipherKeyBuffer); overload; static;
+    class procedure Generate2IntKey(sour: Pointer; Size: NativeInt; var output: TCipherKeyBuffer); overload; static;
+    class procedure GenerateIntKey(const s: TCipherString; var output: TCipherKeyBuffer); overload; static;
+    class procedure GenerateIntKey(sour: Pointer; Size: NativeInt; var output: TCipherKeyBuffer); overload; static;
+    class procedure GenerateBytesKey(const s: TCipherString; KeySize: DWORD; var output: TCipherKeyBuffer); overload; static;
+    class procedure GenerateBytesKey(sour: Pointer; Size, KeySize: DWORD; var output: TCipherKeyBuffer); overload; static;
+    class procedure GenerateKey64(const k: TKey64; var output: TCipherKeyBuffer); overload; static;
+    class procedure GenerateKey128(const k1, k2: TKey64; var output: TCipherKeyBuffer); overload; static;
 
-    class procedure GenerateKey(const k: TKey64; var output: TCipherKeyBuffer); overload;
-    class procedure GenerateKey(const k1, k2, k3: TKey64; var output: TCipherKeyBuffer); overload;
-    class procedure GenerateKey(const k: TKey128; var output: TCipherKeyBuffer); overload;
-    class procedure GenerateKey(const k: TKey256; var output: TCipherKeyBuffer); overload;
-    class procedure GenerateKey(const k1, k2: DWORD; var output: TCipherKeyBuffer); overload;
-    class procedure GenerateKey(const k: DWORD; var output: TCipherKeyBuffer); overload;
-    class procedure GenerateKey(const key: PByte; Size: DWORD; var output: TCipherKeyBuffer); overload;
-    class procedure GenerateKey(cs: TCipherSecurity; buffPtr: Pointer; Size: NativeInt; var output: TCipherKeyBuffer); overload;
-    class procedure GenerateKey(cs: TCipherSecurity; s: TCipherString; var output: TCipherKeyBuffer); overload;
+    class procedure GenerateKey(const k: TKey64; var output: TCipherKeyBuffer); overload; static;
+    class procedure GenerateKey(const k1, k2, k3: TKey64; var output: TCipherKeyBuffer); overload; static;
+    class procedure GenerateKey(const k: TKey128; var output: TCipherKeyBuffer); overload; static;
+    class procedure GenerateKey(const k: TKey256; var output: TCipherKeyBuffer); overload; static;
+    class procedure GenerateKey(const k1, k2: DWORD; var output: TCipherKeyBuffer); overload; static;
+    class procedure GenerateKey(const k: DWORD; var output: TCipherKeyBuffer); overload; static;
+    class procedure GenerateKey(const key: PByte; Size: DWORD; var output: TCipherKeyBuffer); overload; static;
+    class procedure GenerateKey(cs: TCipherSecurity; buffPtr: Pointer; Size: NativeInt; var output: TCipherKeyBuffer); overload; static;
+    class procedure GenerateKey(cs: TCipherSecurity; s: TCipherString; var output: TCipherKeyBuffer); overload; static;
 
-    class function GetKeyStyle(const p: PCipherKeyBuffer): TCipherKeyStyle; overload;
+    class function GetKeyStyle(const p: PCipherKeyBuffer): TCipherKeyStyle; overload; static;
 
-    class function GetKey(const KeyBuffPtr: PCipherKeyBuffer; var k: TKey64): Boolean; overload;
-    class function GetKey(const KeyBuffPtr: PCipherKeyBuffer; var k1, k2, k3: TKey64): Boolean; overload;
-    class function GetKey(const KeyBuffPtr: PCipherKeyBuffer; var k: TKey128): Boolean; overload;
-    class function GetKey(const KeyBuffPtr: PCipherKeyBuffer; var k: TKey256): Boolean; overload;
-    class function GetKey(const KeyBuffPtr: PCipherKeyBuffer; var k1, k2: DWORD): Boolean; overload;
-    class function GetKey(const KeyBuffPtr: PCipherKeyBuffer; var k: DWORD): Boolean; overload;
-    class function GetKey(const KeyBuffPtr: PCipherKeyBuffer; var key: TBytes): Boolean; overload;
+    class function GetKey(const KeyBuffPtr: PCipherKeyBuffer; var k: TKey64): Boolean; overload; static;
+    class function GetKey(const KeyBuffPtr: PCipherKeyBuffer; var k1, k2, k3: TKey64): Boolean; overload; static;
+    class function GetKey(const KeyBuffPtr: PCipherKeyBuffer; var k: TKey128): Boolean; overload; static;
+    class function GetKey(const KeyBuffPtr: PCipherKeyBuffer; var k: TKey256): Boolean; overload; static;
+    class function GetKey(const KeyBuffPtr: PCipherKeyBuffer; var k1, k2: DWORD): Boolean; overload; static;
+    class function GetKey(const KeyBuffPtr: PCipherKeyBuffer; var k: DWORD): Boolean; overload; static;
+    class function GetKey(const KeyBuffPtr: PCipherKeyBuffer; var key: TBytes): Boolean; overload; static;
 
-    class procedure EncryptTail(TailPtr: Pointer; TailSize: NativeInt);
-    class function DES64(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean;
-    class function DES128(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean;
-    class function DES192(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean;
-    class function Blowfish(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean;
-    class function LBC(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean;
-    class function LQC(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean;
-    class function RNG32(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer): Boolean;
-    class function RNG64(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer): Boolean;
-    class function LSC(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer): Boolean;
-    class function XXTea512(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean;
-    class function RC6(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean;
-    class function Serpent(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean;
-    class function Mars(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean;
-    class function Rijndael(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean;
-    class function TwoFish(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean;
-    class function AES128(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean;
-    class function AES192(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean;
-    class function AES256(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean;
-    class procedure BlockCBC(sour: Pointer; Size: NativeInt; boxBuff: Pointer; boxSiz: NativeInt);
+    class procedure EncryptTail(TailPtr: Pointer; TailSize: NativeInt); static;
+    class function DES64(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean; static;
+    class function DES128(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean; static;
+    class function DES192(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean; static;
+    class function Blowfish(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean; static;
+    class function LBC(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean; static;
+    class function LQC(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean; static;
+    class function RNG32(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer): Boolean; static;
+    class function RNG64(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer): Boolean; static;
+    class function LSC(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer): Boolean; static;
+    class function XXTea512(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean; static;
+    class function RC6(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean; static;
+    class function Serpent(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean; static;
+    class function Mars(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean; static;
+    class function Rijndael(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean; static;
+    class function TwoFish(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean; static;
+    class function AES128(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean; static;
+    class function AES192(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean; static;
+    class function AES256(sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean; static;
+    class procedure BlockCBC(sour: Pointer; Size: NativeInt; boxBuff: Pointer; boxSiz: NativeInt); static;
 
-    class function EncryptBuffer(cs: TCipherSecurity; sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean;
-    class function EncryptBufferCBC(cs: TCipherSecurity; sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean;
+    class function EncryptBuffer(cs: TCipherSecurity; sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean; static;
+    class function EncryptBufferCBC(cs: TCipherSecurity; sour: Pointer; Size: NativeInt; KeyBuff: PCipherKeyBuffer; Encrypt, ProcessTail: Boolean): Boolean; static;
   end;
 
 {$IFDEF Parallel}
@@ -757,7 +757,6 @@ var
   }
   ParallelTriggerCondition: Integer; // default 1024
 {$ENDIF}
-
   {
     * Initialise the global CBC salt and the default parallel-depth
     * settings. Called once from the unit's initialization section.

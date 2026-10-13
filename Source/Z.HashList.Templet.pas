@@ -512,7 +512,7 @@ var
 begin
   if Value_ = 0 then
       exit;
-  p := Get_Value_Ptr(Key_);
+  p := Get_Or_Create_Value_Ptr(Key_);
   p^ := p^ + Value_;
 end;
 
@@ -606,7 +606,7 @@ var
 begin
   if Value_ = 0 then
       exit;
-  p := Get_Value_Ptr(Key_);
+  p := Get_Or_Create_Value_Ptr(Key_);
   p^ := p^ + Value_;
 end;
 

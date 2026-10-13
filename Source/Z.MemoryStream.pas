@@ -382,9 +382,9 @@ type
     procedure WriteString(const buff: TPascalString); overload;
     procedure WriteANSI(const buff: TPascalString); overload;
     procedure WriteANSI(const buff: TPascalString; const L: Integer); overload;
-    procedure WriteString(const buff: TUPascalString); overload;
-    procedure WriteANSI(const buff: TUPascalString); overload;
-    procedure WriteANSI(const buff: TUPascalString; const L: Integer); overload;
+    procedure WriteUString(const buff: TUPascalString); overload;
+    procedure WriteUANSI(const buff: TUPascalString); overload;
+    procedure WriteUANSI(const buff: TUPascalString; const L: Integer); overload;
 
     procedure WriteMD5(const buff: TMD5);
 
@@ -658,9 +658,9 @@ type
     procedure WriteString(const buff: TPascalString); overload;
     procedure WriteANSI(const buff: TPascalString); overload;
     procedure WriteANSI(const buff: TPascalString; const L: Integer); overload;
-    procedure WriteString(const buff: TUPascalString); overload;
-    procedure WriteANSI(const buff: TUPascalString); overload;
-    procedure WriteANSI(const buff: TUPascalString; const L: Integer); overload;
+    procedure WriteUString(const buff: TUPascalString); overload;
+    procedure WriteUANSI(const buff: TUPascalString); overload;
+    procedure WriteUANSI(const buff: TUPascalString; const L: Integer); overload;
     procedure WriteMD5(const buff: TMD5);
 
     function ReadBool: Boolean;
@@ -1677,7 +1677,7 @@ begin
     end;
 end;
 
-procedure TMS64.WriteString(const buff: TUPascalString);
+procedure TMS64.WriteUString(const buff: TUPascalString);
 { *
   * Writes a TUPascalString as UTF‑8 with a 4‑byte length prefix.
   * Example:
@@ -1695,7 +1695,7 @@ begin
     end;
 end;
 
-procedure TMS64.WriteANSI(const buff: TUPascalString);
+procedure TMS64.WriteUANSI(const buff: TUPascalString);
 { * Writes the ANSI bytes without length prefix. }
 var
   b: TBytes;
@@ -1708,7 +1708,7 @@ begin
     end;
 end;
 
-procedure TMS64.WriteANSI(const buff: TUPascalString; const L: Integer);
+procedure TMS64.WriteUANSI(const buff: TUPascalString; const L: Integer);
 { * Writes exactly L ANSI bytes (truncates or pads if necessary). }
 var
   b: TBytes;
@@ -2715,7 +2715,7 @@ begin
     end;
 end;
 
-procedure TMem64.WriteString(const buff: TUPascalString);
+procedure TMem64.WriteUString(const buff: TUPascalString);
 var
   b: TBytes;
 begin
@@ -2728,7 +2728,7 @@ begin
     end;
 end;
 
-procedure TMem64.WriteANSI(const buff: TUPascalString);
+procedure TMem64.WriteUANSI(const buff: TUPascalString);
 var
   b: TBytes;
 begin
@@ -2740,7 +2740,7 @@ begin
     end;
 end;
 
-procedure TMem64.WriteANSI(const buff: TUPascalString; const L: Integer);
+procedure TMem64.WriteUANSI(const buff: TUPascalString; const L: Integer);
 var
   b: TBytes;
 begin
