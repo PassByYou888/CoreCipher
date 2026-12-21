@@ -16,23 +16,22 @@ The library has undergone a major overhaul, with all algorithms standardized and
 
 All hash functions below are fully standardized and validated against RFC, FIPS, or ITU‑T reference values.
 
-| Algorithm | Standard | Output Size |
-|-----------|----------|-------------|
-| MD5 | RFC 1321 | 128 bits |
-| SHA‑1 | FIPS 180‑4 | 160 bits |
-| SHA‑256 | FIPS 180‑4 | 256 bits |
-| SHA‑512 | FIPS 180‑4 | 512 bits |
-| SHA3‑224 | FIPS 202 | 224 bits |
-| SHA3‑256 | FIPS 202 | 256 bits |
-| SHA3‑384 | FIPS 202 | 384 bits |
-| SHA3‑512 | FIPS 202 | 512 bits |
-| SHAKE128 | FIPS 202 | Extendable |
-| SHAKE256 | FIPS 202 | Extendable |
-| CRC16 | ITU‑T | 16 bits |
-| CRC32 | IEEE 802.3 | 32 bits |
-| ELF | Public domain | 32 bits |
-| ELF64 | Public domain | 64 bits |
-| Mix128 | Public domain | 32 bits |
+- **Algorithm** — Standard, output Output Size
+- **MD5** — RFC 1321, output 128 bits
+- **SHA‑1** — FIPS 180‑4, output 160 bits
+- **SHA‑256** — FIPS 180‑4, output 256 bits
+- **SHA‑512** — FIPS 180‑4, output 512 bits
+- **SHA3‑224** — FIPS 202, output 224 bits
+- **SHA3‑256** — FIPS 202, output 256 bits
+- **SHA3‑384** — FIPS 202, output 384 bits
+- **SHA3‑512** — FIPS 202, output 512 bits
+- **SHAKE128** — FIPS 202, output Extendable
+- **SHAKE256** — FIPS 202, output Extendable
+- **CRC16** — ITU‑T, output 16 bits
+- **CRC32** — IEEE 802.3, output 32 bits
+- **ELF** — Public domain, output 32 bits
+- **ELF64** — Public domain, output 64 bits
+- **Mix128** — Public domain, output 32 bits
 
 The library also includes custom LMD‑family hashes (LMD‑16/32/64/128/256) for specialized use cases, but these are not part of any external standard.
 
@@ -40,21 +39,20 @@ The library also includes custom LMD‑family hashes (LMD‑16/32/64/128/256) fo
 
 All symmetric ciphers are standardized and validated against official test vectors (FIPS, NIST, or algorithm reference implementations).
 
-| Algorithm | Standard | Block Size | Key Sizes |
-|-----------|----------|------------|-----------|
-| DES | FIPS 46‑3 | 64 bits | 64 bits |
-| Triple DES (2‑key) | NIST SP 800‑67 | 64 bits | 128 bits |
-| Triple DES (3‑key) | NIST SP 800‑67 | 64 bits | 192 bits |
-| Blowfish | Schneier 1993 | 64 bits | 32–448 bits |
-| AES‑128 | FIPS 197 | 128 bits | 128 bits |
-| AES‑192 | FIPS 197 | 128 bits | 192 bits |
-| AES‑256 | FIPS 197 | 128 bits | 256 bits |
-| Twofish | AES submission | 128 bits | 128/192/256 bits |
-| Serpent | AES submission | 128 bits | 128/192/256 bits |
-| MARS | AES submission | 128 bits | 128/192/256 bits |
-| RC6 | AES submission | 128 bits | 128/192/256 bits |
-| Rijndael | AES submission | 128 bits | 128/192/256 bits |
-| XXTEA | Corrected Block TEA | 512 bits | 128 bits |
+- **Algorithm** — Standard; block size Block Size, key size Key Sizes
+- **DES** — FIPS 46‑3; block size 64 bits, key size 64 bits
+- **Triple DES (2‑key)** — NIST SP 800‑67; block size 64 bits, key size 128 bits
+- **Triple DES (3‑key)** — NIST SP 800‑67; block size 64 bits, key size 192 bits
+- **Blowfish** — Schneier 1993; block size 64 bits, key size 32–448 bits
+- **AES‑128** — FIPS 197; block size 128 bits, key size 128 bits
+- **AES‑192** — FIPS 197; block size 128 bits, key size 192 bits
+- **AES‑256** — FIPS 197; block size 128 bits, key size 256 bits
+- **Twofish** — AES submission; block size 128 bits, key size 128/192/256 bits
+- **Serpent** — AES submission; block size 128 bits, key size 128/192/256 bits
+- **MARS** — AES submission; block size 128 bits, key size 128/192/256 bits
+- **RC6** — AES submission; block size 128 bits, key size 128/192/256 bits
+- **Rijndael** — AES submission; block size 128 bits, key size 128/192/256 bits
+- **XXTEA** — Corrected Block TEA; block size 512 bits, key size 128 bits
 
 Additionally, the library provides LBC and LQC block ciphers, RNG32/RNG64 stream ciphers, and the LSC stream cipher—these are custom algorithms designed for the Z‑Framework.
 
