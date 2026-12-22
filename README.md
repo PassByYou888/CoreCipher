@@ -1,5 +1,7 @@
 # CoreCipher — A Comprehensive Delphi and FPC Cryptography Library
 
+> **Development philosophy: human-centered, AI-assisted.** All of Lao Zhang's projects follow this principle: without AI, people can still competently take over and continue the existing development. For example, you can take a repository's code and carry on development completely independently of AI, relying on the source code, documentation and standard engineering workflows; AI is a force that accelerates development, not a barrier to taking over a project.
+
 CoreCipher is a high‑performance, cross‑platform cryptography library for Delphi and Free Pascal (FPC). It provides a unified interface for a wide range of cryptographic primitives—block ciphers, stream ciphers, hash functions, and password‑based key derivation—all of which have been fully standardized and verified against official reference vectors.
 
 ## What's New in This Release
@@ -118,10 +120,12 @@ Classified by source files:
 
 ## Hypothetical AI Regeneration Cost Estimate
 
-> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and an average of 1.5 failed attempts (1 success + 1.5 failed retries = 2.5 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
+> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
+>
+> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
 
 - Source size: about 1,315,435 tokens (estimated at 3.34 characters/token)
-- Estimated token consumption: about 16,442,938 input tokens, about 6,577,175 output tokens
-- DeepSeek (deepseek-v4-pro daytime): about ¥326 ($45.85)
-- Claude (Claude Sonnet 5.5/5.6): about ¥700 ($98.66)
-- GPT (GPT-6.2 Sol): about ¥700 ($98.66)
+- Estimated token consumption: about 26,308,700 input tokens, about 10,523,480 output tokens
+- DeepSeek (deepseek-v4-pro daytime): about ¥521 ($73.37)
+- Claude (Claude Sonnet 5.5/5.6): about ¥1,121 ($158)
+- GPT (GPT-6.2 Sol): about ¥1,121 ($158)
