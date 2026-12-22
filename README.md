@@ -97,3 +97,19 @@ CoreCipher is released under an open‑source license. See the repository for de
 ---
 
 For full documentation, examples, and the latest updates, visit the GitHub repository: [https://github.com/PassByYou888/CoreCipher](https://github.com/PassByYou888/CoreCipher).
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- Core Library (S01)
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 108,433
+- Physical lines: 139,107
+- Code files: 87
+- Language breakdown: Pascal 108,018 (99.6%); ASM 415 (0.4%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
