@@ -4,6 +4,8 @@
 
 CoreCipher is a high‑performance, cross‑platform cryptography library for Delphi and Free Pascal (FPC). It provides a unified interface for a wide range of cryptographic primitives—block ciphers, stream ciphers, hash functions, and password‑based key derivation—all of which have been fully standardized and verified against official reference vectors.
 
+---
+
 ## What's New in This Release
 
 The library has undergone a major overhaul, with all algorithms standardized and validated. Key changes include:
@@ -13,6 +15,8 @@ The library has undergone a major overhaul, with all algorithms standardized and
 - **Cross‑platform improvements** – Enhanced support for Delphi and FPC on Windows, Linux, macOS, iOS, and Android.
 - **Parallel execution** – Optional parallel processing for block ciphers when compiled with the `Parallel` define.
 - **Cleaner codebase** – Removed unused types and legacy aliases; all code uses `CopyPtr`/`FillPtr` instead of `Move`/`FillChar` for better portability and optimization safety.
+
+---
 
 ## Standardized Hash Functions
 
@@ -37,6 +41,8 @@ All hash functions below are fully standardized and validated against RFC, FIPS,
 
 The library also includes custom LMD‑family hashes (LMD‑16/32/64/128/256) for specialized use cases, but these are not part of any external standard.
 
+---
+
 ## Standardized Symmetric Algorithms
 
 All symmetric ciphers are standardized and validated against official test vectors (FIPS, NIST, or algorithm reference implementations).
@@ -57,6 +63,8 @@ All symmetric ciphers are standardized and validated against official test vecto
 - **XXTEA** — Corrected Block TEA; block size 512 bits, key size 128 bits
 
 Additionally, the library provides LBC and LQC block ciphers, RNG32/RNG64 stream ciphers, and the LSC stream cipher—these are custom algorithms designed for the Z‑Framework.
+
+---
 
 ## Compilation Guide for Delphi and Lazarus/FPC
 
@@ -80,6 +88,8 @@ CoreCipher is designed to be compiled directly in Delphi or Lazarus/FPC **withou
 
 The library supports Delphi 10.2 Update 2 and later, as well as FPC 3.0.4 and later. It has been tested on Windows (x86/x64), Linux (x86/x64/ARM), macOS, iOS, and Android.
 
+---
+
 ## Supported Platforms
 
 CoreCipher has been tested on the following platforms:
@@ -92,6 +102,8 @@ CoreCipher has been tested on the following platforms:
 - Raspberry Pi 3 (Debian ARMv7)
 - Windows CE / Windows 10 IoT (FPC 3.3.1)
 
+---
+
 ## License
 
 CoreCipher is released under an open‑source license. See the repository for details.
@@ -102,11 +114,19 @@ For full documentation, examples, and the latest updates, visit the GitHub repos
 
 ---
 
+## Dependencies
+
+- This repository is a standalone project and declares no mandatory dependency on other repositories in the family; toolchains, third-party components, models and other build/runtime requirements are described in the corresponding sections above.
+
+---
+
 ## Technology Systems
 
 Classified by source files:
 
 - Core Library (S01)
+
+---
 
 ## Code Statistics
 
@@ -129,3 +149,9 @@ Classified by source files:
 - DeepSeek (deepseek-v4-pro daytime): about ¥521 ($73.37)
 - Claude (Claude Sonnet 5.5/5.6): about ¥1,121 ($158)
 - GPT (GPT-6.2 Sol): about ¥1,121 ($158)
+
+---
+
+## About the author
+
+**Lao Zhang (QQ: 600585)** — independent developer (PassByYou888), maintaining the Z-family open-source projects. Projects and feedback: <https://github.com/PassByYou888>.
