@@ -1,157 +1,158 @@
-# CoreCipher — A Comprehensive Delphi and FPC Cryptography Library
+# CoreCipher — 面向 Delphi 与 FPC 的全能密码学库
 
-> **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [zpascal.net/](https://zpascal.net/) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/CoreCipher/issues)
+> **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [zpascal.net](https://zpascal.net/) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/CoreCipher/issues)
 
+> 中文版：[README.md](README.md) | English version: [README_en.md](README_en.md)
 
-> **Development philosophy: human-centered, AI-assisted.** All of Lao Zhang's projects follow this principle: without AI, people can still competently take over and continue the existing development. For example, you can take a repository's code and carry on development completely independently of AI, relying on the source code, documentation and standard engineering workflows; AI is a force that accelerates development, not a barrier to taking over a project.
+> **开发理念：以人类为中心，借助 AI 的力量。** 老张的所有项目都坚持这一原则：离开 AI 之后，人类仍然可以胜任并接手现有的开发。例如，你现在使用一个仓库的代码继续开发，可以完全脱离 AI，依靠源码、文档和常规工程流程独立完成；AI 只是加速开发的力量，不是接手项目的门槛。
 
-CoreCipher is a high‑performance, cross‑platform cryptography library for Delphi and Free Pascal (FPC). It provides a unified interface for a wide range of cryptographic primitives—block ciphers, stream ciphers, hash functions, and password‑based key derivation—all of which have been fully standardized and verified against official reference vectors.
-
----
-
-## What's New in This Release
-
-The library has undergone a major overhaul, with all algorithms standardized and validated. Key changes include:
-
-- **Full standardization** – Every hash function and symmetric cipher now conforms to its official specification and passes standard test vectors.
-- **Expanded algorithm suite** – New algorithms have been added alongside the existing ones, with a consistent, unified API.
-- **Cross‑platform improvements** – Enhanced support for Delphi and FPC on Windows, Linux, macOS, iOS, and Android.
-- **Parallel execution** – Optional parallel processing for block ciphers when compiled with the `Parallel` define.
-- **Cleaner codebase** – Removed unused types and legacy aliases; all code uses `CopyPtr`/`FillPtr` instead of `Move`/`FillChar` for better portability and optimization safety.
+CoreCipher 是一个面向 Delphi 与 Free Pascal（FPC）的高性能、跨平台密码学库。它为大量密码学原语提供统一接口——分组密码、流密码、哈希函数以及基于口令的密钥派生——所有算法均已完成标准化，并通过官方参考测试向量验证。
 
 ---
 
-## Standardized Hash Functions
+## 本次发布的新变化
 
-All hash functions below are fully standardized and validated against RFC, FIPS, or ITU‑T reference values.
+本库经历了一次大改版，所有算法均已标准化并通过验证。主要变化包括：
 
-- **Algorithm** — Standard, output Output Size
-- **MD5** — RFC 1321, output 128 bits
-- **SHA‑1** — FIPS 180‑4, output 160 bits
-- **SHA‑256** — FIPS 180‑4, output 256 bits
-- **SHA‑512** — FIPS 180‑4, output 512 bits
-- **SHA3‑224** — FIPS 202, output 224 bits
-- **SHA3‑256** — FIPS 202, output 256 bits
-- **SHA3‑384** — FIPS 202, output 384 bits
-- **SHA3‑512** — FIPS 202, output 512 bits
-- **SHAKE128** — FIPS 202, output Extendable
-- **SHAKE256** — FIPS 202, output Extendable
-- **CRC16** — ITU‑T, output 16 bits
-- **CRC32** — IEEE 802.3, output 32 bits
-- **ELF** — Public domain, output 32 bits
-- **ELF64** — Public domain, output 64 bits
-- **Mix128** — Public domain, output 32 bits
-
-The library also includes custom LMD‑family hashes (LMD‑16/32/64/128/256) for specialized use cases, but these are not part of any external standard.
+- **全面标准化**——每个哈希函数与对称密码现在都符合其官方规范，并通过标准测试向量。
+- **算法套件扩充**——在原有算法之外新增了多种算法，并提供一致、统一的 API。
+- **跨平台改进**——增强了对 Windows、Linux、macOS、iOS 与 Android 上 Delphi 与 FPC 的支持。
+- **并行执行**——使用 `Parallel` 条件编译时，分组密码可选择启用并行处理。
+- **代码库更整洁**——移除了未使用的类型与遗留别名；全部代码改用 `CopyPtr`/`FillPtr` 替代 `Move`/`FillChar`，以获得更好的可移植性与优化安全性。
 
 ---
 
-## Standardized Symmetric Algorithms
+## 标准化哈希函数
 
-All symmetric ciphers are standardized and validated against official test vectors (FIPS, NIST, or algorithm reference implementations).
+下列哈希函数均已完全标准化，并通过 RFC、FIPS 或 ITU‑T 参考值验证。
 
-- **Algorithm** — Standard; block size Block Size, key size Key Sizes
-- **DES** — FIPS 46‑3; block size 64 bits, key size 64 bits
-- **Triple DES (2‑key)** — NIST SP 800‑67; block size 64 bits, key size 128 bits
-- **Triple DES (3‑key)** — NIST SP 800‑67; block size 64 bits, key size 192 bits
-- **Blowfish** — Schneier 1993; block size 64 bits, key size 32–448 bits
-- **AES‑128** — FIPS 197; block size 128 bits, key size 128 bits
-- **AES‑192** — FIPS 197; block size 128 bits, key size 192 bits
-- **AES‑256** — FIPS 197; block size 128 bits, key size 256 bits
-- **Twofish** — AES submission; block size 128 bits, key size 128/192/256 bits
-- **Serpent** — AES submission; block size 128 bits, key size 128/192/256 bits
-- **MARS** — AES submission; block size 128 bits, key size 128/192/256 bits
-- **RC6** — AES submission; block size 128 bits, key size 128/192/256 bits
-- **Rijndael** — AES submission; block size 128 bits, key size 128/192/256 bits
-- **XXTEA** — Corrected Block TEA; block size 512 bits, key size 128 bits
+- **算法** — 标准，输出长度
+- **MD5** — RFC 1321，输出 128 位
+- **SHA‑1** — FIPS 180‑4，输出 160 位
+- **SHA‑256** — FIPS 180‑4，输出 256 位
+- **SHA‑512** — FIPS 180‑4，输出 512 位
+- **SHA3‑224** — FIPS 202，输出 224 位
+- **SHA3‑256** — FIPS 202，输出 256 位
+- **SHA3‑384** — FIPS 202，输出 384 位
+- **SHA3‑512** — FIPS 202，输出 512 位
+- **SHAKE128** — FIPS 202，输出可扩展
+- **SHAKE256** — FIPS 202，输出可扩展
+- **CRC16** — ITU‑T，输出 16 位
+- **CRC32** — IEEE 802.3，输出 32 位
+- **ELF** — 公有领域，输出 32 位
+- **ELF64** — 公有领域，输出 64 位
+- **Mix128** — 公有领域，输出 32 位
 
-Additionally, the library provides LBC and LQC block ciphers, RNG32/RNG64 stream ciphers, and the LSC stream cipher—these are custom algorithms designed for the Z‑Framework.
-
----
-
-## Compilation Guide for Delphi and Lazarus/FPC
-
-CoreCipher is designed to be compiled directly in Delphi or Lazarus/FPC **without any external dependencies**. Simply add the library's source directory to your project's search path.
-
-### Delphi
-
-1. Open your project in Delphi (10.2 or later recommended).
-2. Go to **Tools → Options → Environment Options → Delphi Options → Library**.
-3. Add the CoreCipher source directory to the **Library path** for both Win32 and Win64 (and any other target platforms you need).
-4. Ensure `Z.Core.pas` and `Z.Cipher.pas` are in the search path.
-5. Compile your project. The library will be linked automatically.
-
-### Lazarus / FPC
-
-1. Open your project in Lazarus.
-2. Go to **Project → Project Options → Compiler Options → Paths**.
-3. Add the CoreCipher source directory to the **Other unit files (-Fu)** field.
-4. If you use the `Parallel` define, ensure the required threading units are available.
-5. Build your project. No additional packages are required.
-
-The library supports Delphi 10.2 Update 2 and later, as well as FPC 3.0.4 and later. It has been tested on Windows (x86/x64), Linux (x86/x64/ARM), macOS, iOS, and Android.
+本库还包含面向专用场景的自定义 LMD 系列哈希（LMD‑16/32/64/128/256），但这些算法不属于任何外部标准。
 
 ---
 
-## Supported Platforms
+## 标准化对称算法
 
-CoreCipher has been tested on the following platforms:
+所有对称密码均已完成标准化，并通过官方测试向量（FIPS、NIST 或算法参考实现）验证。
+
+- **算法** — 标准；分组长度，密钥长度
+- **DES** — FIPS 46‑3；分组 64 位，密钥 64 位
+- **Triple DES（2 密钥）** — NIST SP 800‑67；分组 64 位，密钥 128 位
+- **Triple DES（3 密钥）** — NIST SP 800‑67；分组 64 位，密钥 192 位
+- **Blowfish** — Schneier 1993；分组 64 位，密钥 32–448 位
+- **AES‑128** — FIPS 197；分组 128 位，密钥 128 位
+- **AES‑192** — FIPS 197；分组 128 位，密钥 192 位
+- **AES‑256** — FIPS 197；分组 128 位，密钥 256 位
+- **Twofish** — AES 候选算法；分组 128 位，密钥 128/192/256 位
+- **Serpent** — AES 候选算法；分组 128 位，密钥 128/192/256 位
+- **MARS** — AES 候选算法；分组 128 位，密钥 128/192/256 位
+- **RC6** — AES 候选算法；分组 128 位，密钥 128/192/256 位
+- **Rijndael** — AES 候选算法；分组 128 位，密钥 128/192/256 位
+- **XXTEA** — 修正版 Block TEA；分组 512 位，密钥 128 位
+
+此外，本库还提供 LBC 与 LQC 分组密码、RNG32/RNG64 流密码以及 LSC 流密码——这些是为 Z‑Framework 设计的自定义算法。
+
+---
+
+## Delphi 与 Lazarus/FPC 编译指南
+
+CoreCipher 可直接在 Delphi 或 Lazarus/FPC 中编译，**不依赖任何外部库**。只需将本库源码目录加入项目的搜索路径即可。
+
+### Delphi 下编译
+
+1. 在 Delphi 中打开你的项目（建议 10.2 或更高版本）。
+2. 打开 **Tools → Options → Environment Options → Delphi Options → Library**。
+3. 将 CoreCipher 源码目录加入 Win32 与 Win64（以及你需要的其他目标平台）的 **Library path**。
+4. 确认 `Z.Core.pas` 与 `Z.Cipher.pas` 位于搜索路径中。
+5. 编译项目，本库会被自动链接。
+
+### Lazarus / FPC 下编译
+
+1. 在 Lazarus 中打开你的项目。
+2. 打开 **Project → Project Options → Compiler Options → Paths**。
+3. 将 CoreCipher 源码目录加入 **Other unit files (-Fu)** 一栏。
+4. 如果使用 `Parallel` 条件编译，请确认所需的线程单元可用。
+5. 构建项目。无需额外包。
+
+本库支持 Delphi 10.2 Update 2 及更高版本，以及 FPC 3.0.4 及更高版本。已在 Windows（x86/x64）、Linux（x86/x64/ARM）、macOS、iOS 与 Android 上测试通过。
+
+---
+
+## 支持的平台
+
+CoreCipher 已在以下平台测试：
 
 - Windows x86 + x64
-- Android (ARMv6, ARMv7, ARMv8/AArch64)
-- iOS (ARMv7, ARMv8/AArch64)
+- Android（ARMv6、ARMv7、ARMv8/AArch64）
+- iOS（ARMv7、ARMv8/AArch64）
 - macOS
-- Ubuntu 16.04 / 18.04 (x86, x64, ARM32/NEON)
-- Raspberry Pi 3 (Debian ARMv7)
-- Windows CE / Windows 10 IoT (FPC 3.3.1)
+- Ubuntu 16.04 / 18.04（x86、x64、ARM32/NEON）
+- Raspberry Pi 3（Debian ARMv7）
+- Windows CE / Windows 10 IoT（FPC 3.3.1）
 
 ---
 
-## License
+## 许可
 
-CoreCipher is released under an open‑source license. See the repository for details.
-
----
-
-For full documentation, examples, and the latest updates, visit the GitHub repository: [https://github.com/PassByYou888/CoreCipher](https://github.com/PassByYou888/CoreCipher).
+CoreCipher 以开源许可发布，详情请见仓库。
 
 ---
 
-## Dependencies
-
-- This repository is a standalone project and declares no mandatory dependency on other repositories in the family; toolchains, third-party components, models and other build/runtime requirements are described in the corresponding sections above.
+完整文档、示例与最新更新，请访问 GitHub 仓库：[https://github.com/PassByYou888/CoreCipher](https://github.com/PassByYou888/CoreCipher)。
 
 ---
 
-## Technology Systems
+## 项目依赖关系
 
-Classified by source files:
-
-- Core Library (S01)
+- 本仓库为独立项目，不声明对其他同族仓库的强制依赖；工具链、第三方组件、模型以及其他构建/运行要求见上文相应章节。
 
 ---
 
-## Code Statistics
+## 技术体系构成
 
-- Code lines (non-empty, non-comment): 108,433
-- Physical lines: 139,107
-- Code files: 87
-- Language breakdown: Pascal 108,018 (99.6%); ASM 415 (0.4%)
-- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
+按源码文件归类：
+
+- 基础库体系（S01）
 
 ---
 
-## Hypothetical AI Regeneration Cost Estimate
+## 代码量统计
 
-> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
+- 代码行（非空、非注释）：108,433 行
+- 物理行：139,107 行
+- 代码文件：87 个
+- 语言构成：Pascal 108,018 行（99.6%）；ASM 415 行（0.4%）
+- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
+
+---
+
+## AI 重生成成本假设估算
+
+> 说明：本仓库代码不一定是全部由 AI 生成，很多可能由人工编写；以下仅为“如果本项目全部代码由 AI 从零重新生成”的假设性估算，不代表实际发生费用。价格按 2026 年 12 月 API 标价（1 美元 ≈ 7.1 元人民币）；假设白天工作（不使用 DeepSeek 夜间空闲折扣），按统计学估算，平均每个项目会失败 3 次以上；这里按 3 次失败保守计算（1 次成功 + 3 次失败重试，共 4 次尝试），每轮尝试按源码 token 的输入 5 倍、输出 2 倍计算，不含缓存与 Batch 折扣。
 >
-> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
+> 所有项目都不是凭空造出来的，而是在反反复复的失败、跌倒与重试中不断尝试做出来的，这也是 AI 智能体开发项目的常态。在智能体与 AI 时代普及之前，作者经常推翻自己的设计与架构；每一次推翻都是一次进步，每一次推翻也都是从头再来。大家可以从 ZServer4D，以及从 ZNet 到 ZNetV2 等项目的演进中看到这种蛛丝马迹。
 
-- Source size: about 1,315,435 tokens (estimated at 3.34 characters/token)
-- Estimated token consumption: about 26,308,700 input tokens, about 10,523,480 output tokens
-- DeepSeek (deepseek-v4-pro daytime): about ¥521 ($73.37)
-- Claude (Claude Sonnet 5.5/5.6): about ¥1,121 ($158)
-- GPT (GPT-6.2 Sol): about ¥1,121 ($158)
+- 源码规模：约 1,315,435 tokens（按 3.34 字符/token 抽样换算）
+- 假设 token 消耗：输入约 26,308,700 tokens、输出约 10,523,480 tokens
+- DeepSeek（deepseek-v4-pro 白天价）：约 ¥521（$73.37）
+- Claude（Claude Sonnet 5.5/5.6）：约 ¥1,121（$158）
+- GPT（GPT-6.2 Sol）：约 ¥1,121（$158）
 
 ---
 
@@ -167,6 +168,6 @@ Classified by source files:
 - **无担保**：软件按“现状”提供，不附带适销性、特定用途适用性或不侵权担保，使用风险自担。
 - **结论**：如不能接受上述任一残余风险，请先替换相关组件、取得授权或停止使用/分发。
 
-## About the author
+## 关于作者
 
-**Lao Zhang (QQ: 600585)** — independent developer (PassByYou888), maintaining the Z-family open-source projects. Projects and feedback: <https://github.com/PassByYou888>.
+**老张（QQ: 600585）** — 独立开发者（PassByYou888），长期维护 Z 系开源项目。项目与反馈：<https://github.com/PassByYou888>。
