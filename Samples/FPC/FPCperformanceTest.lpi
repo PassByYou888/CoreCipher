@@ -12,7 +12,10 @@
       <ResourceType Value="res"/>
       <UseXPManifest Value="True"/>
       <Icon Value="0"/>
-    </General>
+      <Scaled Value="True"/>
+      <XPManifest>
+        <DpiAware Value="True/PM_V2"/>
+      </XPManifest></General>
     <i18n>
       <EnableI18N LFM="False"/>
     </i18n>
