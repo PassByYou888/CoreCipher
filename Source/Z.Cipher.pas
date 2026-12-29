@@ -1,4 +1,4 @@
-﻿{
+{
   * ============================================================================
   * Z.Cipher - Cryptographic and hashing library.
   *
@@ -1604,10 +1604,30 @@ function QuantumDecrypt(input, output: TCore_Stream; key: TCipherKeyBuffer): Boo
 // test
 procedure TestCoreCipher;
 
+{
+  * Modern cryptographic suite public interface (FIPS 203/204/205,
+  * AES-GCM/GCM-SIV, ChaCha20-Poly1305, Ascon, X25519/Ed25519, SM2/SM4,
+  * scrypt, Argon2id, BLAKE2b, SHA-2/SHA-3/SHAKE).
+}
+{$I Z.Cipher.intf_Modern.inc}
+
 implementation
 
 uses Z.Status;
 
+{$I Z.Cipher.imp_ModernBase.inc}
+{$I Z.Cipher.imp_ModernSym.inc}
+{$I Z.Cipher.imp_ModernAscon.inc}
+{$I Z.Cipher.imp_ModernSM.inc}
+{$I Z.Cipher.imp_ModernKDF.inc}
+{$I Z.Cipher.imp_ModernBigNum.inc}
+{$I Z.Cipher.imp_ModernCurve.inc}
+{$I Z.Cipher.imp_ModernSM2.inc}
+{$I Z.Cipher.imp_ModernMLKEM.inc}
+{$I Z.Cipher.imp_ModernMLDSA.inc}
+{$I Z.Cipher.imp_ModernSLHDSA.inc}
+{$I Z.Cipher.imp_ModernAead.inc}
+{$I Z.Cipher.imp_ModernTest.inc}
 {$I Z.Cipher.imp_BaseDefine.inc}
 {$I Z.Cipher.imp_TCipher.inc}
 {$I Z.Cipher.imp_TParallelCipher.inc}

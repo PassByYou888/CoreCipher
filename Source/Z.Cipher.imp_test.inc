@@ -2108,6 +2108,8 @@ end;
  * ============================================================================ }
 
 procedure TestCoreCipher;
+var
+  ModernPass, ModernFail: Integer;
 begin
   _CT_PassCount := 0;
   _CT_FailCount := 0;
@@ -2134,6 +2136,12 @@ begin
   _CT_KeyGenTests;
   _CT_ApplicationAPITests;
   _CT_BoundaryTests;
+
+  { Built-in modern suite KAT (hashes, AEAD, curves, PQC, KDF). }
+  ZModRunModernKAT(ModernPass, ModernFail, False);
+  Inc(_CT_PassCount, ModernPass);
+  Inc(_CT_FailCount, ModernFail);
+
   _CT_PerformanceSummary;
   _CT_ComplianceMatrix;
 
