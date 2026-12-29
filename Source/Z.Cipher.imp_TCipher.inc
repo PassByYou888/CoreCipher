@@ -1,5 +1,5 @@
 { ===============================================================================
-  * Z.Cipher.imp_TCipher.inc  ¡ª  TCipher class implementation
+  * Z.Cipher.imp_TCipher.inc  ï¿½ï¿½  TCipher class implementation
   *
   * Bug fixes applied (FPC O2 optimization safety):
   *   1. Random_Select_Cipher: guard against empty input array (Low=0,
@@ -272,7 +272,7 @@ class function TCipher.CompareHash(h1, h2: Pointer; Size: NativeInt): Boolean;
 begin
   if Size <= 0 then
     begin
-      Result := True; { both empty ¡ú equal }
+      Result := True; { both empty ï¿½ï¿½ equal }
       Exit;
     end;
   Result := CompareMemory(h1, h2, Size);
@@ -357,14 +357,12 @@ begin
       Exit;
     end;
 
-  if Size < 6 then
-    begin
-      { For tiny inputs, fall back to MD5 (matches original behaviour). }
-      SetLength(output, 16);
-      PMD5(@output[0])^ := umlMD5(PByte(sour), Size);
-      Exit;
-    end;
-
+  { REMOVED: a former "Size < 6 -> return a 16-byte MD5" shortcut lived here.
+    It made *every* algorithm silently return an MD5 digest (wrong algorithm
+    AND wrong length) for inputs shorter than six bytes, e.g. hsSHA256("abc")
+    produced 16 bytes instead of 32. All algorithms below accept any length
+    >= 1 natively, and Size <= 0 / nil is already handled above, so the
+    shortcut was pure loss. }
   case hs of
     hsNone:
         SetLength(output, 0);
@@ -557,7 +555,7 @@ begin
 end;
 
 { ===============================================================================
-  Key generation ¡ª TCipherSystemString sources
+  Key generation ï¿½ï¿½ TCipherSystemString sources
 
   Empty input strings are treated as "all-zero key material". We must NOT
   call THashMD.GenerateLMDKey with an empty TBytes because it would
@@ -728,7 +726,7 @@ begin
 end;
 
 { ===============================================================================
-  Key generation ¡ª raw key structures
+  Key generation ï¿½ï¿½ raw key structures
   =============================================================================== }
 
 class procedure TCipher.GenerateKey64(const k: TKey64; var output: TCipherKeyBuffer);

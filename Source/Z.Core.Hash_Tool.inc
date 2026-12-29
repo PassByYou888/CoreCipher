@@ -69,6 +69,7 @@ begin
   FCritical__ := nil;
   FQueue_Pool := TPool___.Create;
   FQueue_Pool.FOnFree := Internal_Do_Queue_Pool_Free;
+  FTrack_Queue := True;
   FHash_Buffer := TKey_Hash_Buffer.Create;
   FHash_Buffer.Count := HashSize_;
   for i := 0 to FHash_Buffer.Count - 1 do
@@ -186,12 +187,24 @@ end;
 procedure TBig_Hash_Pair_Pool<TKey_, TValue_>.Clear;
 var
   i: integer;
+  L: TValue_Pair_Pool__;
+  Again: Boolean;
 begin
-  for i := 0 to FHash_Buffer.Count - 1 do
-    begin
-      DisposeObject(FHash_Buffer[i]);
-      FHash_Buffer[i] := nil;
-    end;
+  { Detach each bucket from its slot before disposing it: a value's destructor
+    is allowed to call Delete on this same pool, and Delete frees the bucket once
+    it turns empty. Disposing first would have that inner free destroy the bucket
+    while its own destructor is still running - a double free. }
+  repeat
+    Again := False;
+    for i := 0 to FHash_Buffer.Count - 1 do
+      if FHash_Buffer[i] <> nil then
+        begin
+          L := FHash_Buffer[i];
+          FHash_Buffer[i] := nil;
+          Again := True;
+          DisposeObject(L);
+        end;
+  until not Again;
 end;
 
 function TBig_Hash_Pair_Pool<TKey_, TValue_>.Exists_Key(const Key: TKey_): Boolean;
@@ -281,7 +294,10 @@ begin
   p := L.L.Add_Null();
   p^.Data.Primary := Key;
   p^.Data.Second := Value;
-  p^.Data.Third := FQueue_Pool.Add(p);
+  if FTrack_Queue then
+      p^.Data.Third := FQueue_Pool.Add(p)
+  else
+      p^.Data.Third := nil;
   p^.Data.Fourth := Key_Hash_;
   L.L.MoveToFirst(p);
   Result := p;
@@ -364,7 +380,10 @@ end;
 
 function TBig_Hash_Pair_Pool<TKey_, TValue_>.Num: NativeInt;
 begin
-  Result := FQueue_Pool.Num;
+  if FTrack_Queue then
+      Result := FQueue_Pool.Num
+  else
+      Result := GetSum;
 end;
 
 function TBig_Hash_Pair_Pool<TKey_, TValue_>.GetSum: NativeInt;
@@ -931,6 +950,7 @@ begin
   FCritical__ := TCritical.Create('TCritical_Big_Hash_Pair_Pool.FCritical__');
   FQueue_Pool := TPool___.Create;
   FQueue_Pool.FOnFree := Internal_Do_Queue_Pool_Free;
+  FTrack_Queue := True;
   FHash_Buffer := TKey_Hash_Buffer.Create;
   FHash_Buffer.Count := HashSize_;
   for i := 0 to FHash_Buffer.Count - 1 do
@@ -1048,14 +1068,24 @@ end;
 procedure TCritical_Big_Hash_Pair_Pool<TKey_, TValue_>.Clear;
 var
   i: integer;
+  L: TValue_Pair_Pool__;
+  Again: Boolean;
 begin
   FCritical__.Lock;
   try
-    for i := 0 to FHash_Buffer.Count - 1 do
-      begin
-        DisposeObject(FHash_Buffer[i]);
-        FHash_Buffer[i] := nil;
-      end;
+    { Detach before dispose - see TBig_Hash_Pair_Pool.Clear. A value destructor
+      may re-enter Delete, which frees a bucket as soon as it is empty. }
+    repeat
+      Again := False;
+      for i := 0 to FHash_Buffer.Count - 1 do
+        if FHash_Buffer[i] <> nil then
+          begin
+            L := FHash_Buffer[i];
+            FHash_Buffer[i] := nil;
+            Again := True;
+            DisposeObject(L);
+          end;
+    until not Again;
   finally
       FCritical__.UnLock;
   end;
@@ -1160,7 +1190,10 @@ begin
     p := L.L.Add_Null();
     p^.Data.Primary := Key;
     p^.Data.Second := Value;
-    p^.Data.Third := FQueue_Pool.Add(p);
+    if FTrack_Queue then
+        p^.Data.Third := FQueue_Pool.Add(p)
+    else
+        p^.Data.Third := nil;
     p^.Data.Fourth := Key_Hash_;
     L.L.MoveToFirst(p);
   finally
@@ -1261,7 +1294,10 @@ end;
 
 function TCritical_Big_Hash_Pair_Pool<TKey_, TValue_>.Num: NativeInt;
 begin
-  Result := FQueue_Pool.Num;
+  if FTrack_Queue then
+      Result := FQueue_Pool.Num
+  else
+      Result := GetSum;
 end;
 
 function TCritical_Big_Hash_Pair_Pool<TKey_, TValue_>.GetSum: NativeInt;
@@ -1859,7 +1895,11 @@ end;
 
 constructor TBig_Hash_Object_Pool<TKey_, TValue_>.Create(const HashSize_: integer; const AutoFree_: Boolean);
 begin
-  inherited Create(HashSize_, nil);
+  { The single argument overload zeroes the null value, which is what nil means
+    for an object key. Passing nil explicitly fails on FPC 3.2.2 for darwin:
+    "Incompatible type for arg no. 2: Got Pointer, expected <anonymous generic>".
+    The one argument form compiles on every compiler this library targets. }
+  inherited Create(HashSize_);
   AutoFree := AutoFree_;
 end;
 
@@ -1872,7 +1912,9 @@ end;
 
 constructor TCritical_Big_Hash_Object_Pool<TKey_, TValue_>.Create(const HashSize_: integer; const AutoFree_: Boolean);
 begin
-  inherited Create(HashSize_, nil);
+  { Same reason as TBig_Hash_Object_Pool.Create: no explicit nil for a
+    generic parameter, the single argument overload zeroes it. }
+  inherited Create(HashSize_);
   AutoFree := AutoFree_;
 end;
 

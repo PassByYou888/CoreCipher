@@ -1,4 +1,4 @@
-type
+﻿type
   TSystem_Critical_Recycle_Pool__ = TOrderStruct<TSystem_Critical>;
 
 var

@@ -1138,6 +1138,12 @@ type
     FOn_Get_Key: TOn_Get_Key;                                    // Custom key hash function
     FOn_Compare_Key: TOn_Compare_Key;                            // Custom key comparison
     FOn_Compare_Value: TOn_Compare_Value;                        // Custom value comparison
+    { When False, entries are not chained into FQueue_Pool, so a pair carries no
+      queue node. Lookup by key is unaffected. This exists for pools that are used
+      purely as a keyed set - the ZDB2 sequence id pool is one - because the queue
+      node is what a free has to unlink, and an unlink against a node whose owner
+      is going away is the fragile part of teardown. }
+    FTrack_Queue: Boolean;
     function Get_Critical__: TCritical;                          // Returns the lock, creating it if nil
     function Get_Value_List(const Key_: TKey_; var Key_Hash_: THash): TValue_Pair_Pool__; // Locates the bucket list for a key (creates if missing)
     procedure Free_Value_List(Key_Hash_: THash);                 // Frees an empty bucket list
@@ -1154,6 +1160,7 @@ type
     property On_Get_Key: TOn_Get_Key read FOn_Get_Key write FOn_Get_Key; // Custom key hashing
     property On_Compare_Key: TOn_Compare_Key read FOn_Compare_Key write FOn_Compare_Key; // Custom key equality
     property On_Compare_Value: TOn_Compare_Value read FOn_Compare_Value write FOn_Compare_Value; // Custom value equality
+    property Track_Queue: Boolean read FTrack_Queue write FTrack_Queue; // False = keyed set only, no queue chain
     constructor Create(const HashSize_: integer; const NULL_VALUE_: TValue_); overload; // Constructor with specified null value
     constructor Create(const HashSize_: integer); overload;      // Constructor with default null value (zeroed)
     destructor Destroy; override;                                // Cleans up all resources
@@ -1332,6 +1339,7 @@ type
     FOn_Get_Key: TOn_Get_Key;                                    // Custom hash
     FOn_Compare_Key: TOn_Compare_Key;                            // Custom key compare
     FOn_Compare_Value: TOn_Compare_Value;                        // Custom value compare
+    FTrack_Queue: Boolean;                                       // False = keyed set only, no queue chain
     function Get_Value_List(const Key_: TKey_; var Key_Hash_: THash): TValue_Pair_Pool__; // Get bucket list, create if missing
     procedure Free_Value_List(Key_Hash_: THash);                 // Destroy empty bucket
     procedure Get_Key_Data_Ptr(const Key_P: PKey_; var p: PByte; var Size: NativeInt); // Raw key bytes
@@ -1347,6 +1355,7 @@ type
     property On_Get_Key: TOn_Get_Key read FOn_Get_Key write FOn_Get_Key;
     property On_Compare_Key: TOn_Compare_Key read FOn_Compare_Key write FOn_Compare_Key;
     property On_Compare_Value: TOn_Compare_Value read FOn_Compare_Value write FOn_Compare_Value;
+    property Track_Queue: Boolean read FTrack_Queue write FTrack_Queue; // False = keyed set only
     constructor Create(const HashSize_: integer; const NULL_VALUE_: TValue_); overload; // Create with custom null value
     constructor Create(const HashSize_: integer); overload;      // Create with zeroed null value
     destructor Destroy; override;                                // Cleanup
@@ -1605,7 +1614,7 @@ type
     FCritical: TCritical;
     FThreadID: TThreadID;
     FSyncPool: TThread_Post_Data_Order_Struct__;
-    FProgressing: TAtomBool;
+    FProgressing: TAtomInteger;
     FOneStep: Boolean;
     FResetRandomSeed: Boolean;
     procedure FreeThreadProgressPostData(p: TThread_Post_Data_Order_Struct__.PT_);
@@ -2859,11 +2868,9 @@ end;
 function Get_Compiler_Version: string;
 begin
   {$IFDEF FPC}
-    // 使用 FPC 内置的版本常量，避免依赖不稳定的版本宏
     Result := 'FPC ' + IntToStr(FPC_VERSION) + '.' + IntToStr(FPC_RELEASE) + '.' + IntToStr(FPC_PATCH);
   {$ELSE}
-    // Delphi / Kylix 分支
-    {$IFDEF CONDITIONALEXPRESSIONS}  // Delphi 6 及以上支持条件编译
+    {$IFDEF CONDITIONALEXPRESSIONS}
       {$IF defined(KYLIX3)} Result := 'Kylix 3';
       {$ELSEIF defined(VER140)} Result := 'Delphi 6';
       {$ELSEIF defined(VER150)} Result := 'Delphi 7';

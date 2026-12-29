@@ -56,11 +56,19 @@ end;
 procedure TMT19937Core.BuildMT(Seed_: Integer);
 var
   i: Integer;
+  u: Cardinal;
 begin
   MT[0] := Integer(Seed_);
   for i := 1 to MT19937N - 1 do
     begin
-      MT[i] := 1812433253 * (MT[i - 1] xor (MT[i - 1] shr 30)) + i;
+      { MT19937 is defined modulo 2^32.  Signed Integer arithmetic overflowed
+        here and raised ERangeError when the caller compiled with range checks
+        (Delphi default), while FPC wrapped silently.  Compute in LongWord and
+        store with Move: a LongWord-to-Integer cast still raised on Delphi. }
+      u := Cardinal(1812433253) *
+        (Cardinal(MT[i - 1]) xor (Cardinal(MT[i - 1]) shr 30)) +
+        Cardinal(i);
+      CopyPtr(@u, @MT[i], SizeOf(u));
       { See Knuth TAOCP Vol2. 3rd Ed. P.106 for multiplier. }
       { In the previous versions, MSBs of the seed affect }
       { only MSBs of the array mt[]. }
