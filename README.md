@@ -19,6 +19,124 @@ CoreCipher 是一个面向 Delphi 与 Free Pascal（FPC）的高性能、跨平�
 - **跨平台改进**——增强了对 Windows、Linux、macOS、iOS 与 Android 上 Delphi 与 FPC 的支持。
 - **并行执行**——使用 `Parallel` 条件编译时，分组密码可选择启用并行处理。
 - **代码库更整洁**——移除了未使用的类型与遗留别名；全部代码改用 `CopyPtr`/`FillPtr` 替代 `Move`/`FillChar`，以获得更好的可移植性与优化安全性。
+- **现代密码套件 2.0.0**——通过 `TModernCrypto` 门面与统一 `ICryptoAead` 接口新增 FIPS/RFC 现代密码原语，内建 KAT 已接入 `TestCoreCipher`。
+
+---
+
+## 现代密码套件（v2.0.0）
+
+`TModernCrypto`（声明于 `Z.Cipher.intf_Modern.inc`，由 `Z.Cipher.pas` 发布）提供自包含、纯 Object Pascal 实现的现代密码学能力。固定长度输入会严格校验；认证失败返回 `False` 且不泄露部分明文；校验路径采用常量时间比较；套件不使用全局可变状态，可被多个线程并发调用。
+
+支持的算法家族：
+
+| 家族 | 算法 / 变体 | 标准 |
+|---|---|---|
+| 哈希与 MAC | SHA-2、SHA-3、SHAKE、BLAKE2b、SM3、HMAC | FIPS 180-4/202、RFC 7693、RFC 2104 |
+| 口令 KDF | HKDF-SHA256、PBKDF2-SHA256、scrypt、Argon2id | RFC 5869、RFC 8018、RFC 7914、RFC 9106 |
+| AES | AES-128/192/256 ECB/CTR、AES-GCM/SIV | FIPS 197、SP 800-38D、RFC 8452 |
+| ChaCha20-Poly1305 | ChaCha20、Poly1305、AEAD 构造 | RFC 8439 |
+| X25519 / Ed25519 | Curve25519 DH 与 Ed25519 签名 | RFC 7748、RFC 8032 |
+| SM2 / SM3 / SM4 | SM2 签名/验签/加解密、SM3、SM4 ECB/GCM | GM/T 0003、GM/T 0004、GB/T 32907 |
+| Ascon | Ascon-AEAD128 与 Ascon-Hash256 | NIST SP 800-232 |
+| ML-KEM | ML-KEM-512、ML-KEM-768、ML-KEM-1024 | FIPS 203 |
+| ML-DSA | ML-DSA-44、ML-DSA-65、ML-DSA-87 | FIPS 204 |
+| SLH-DSA | 12 组：SHA2/SHAKE x 128/192/256 x s/f | FIPS 205 |
+| 统一 AEAD | AES-GCM/SIV、ChaCha20-Poly1305、Ascon、SM4-GCM | `ICryptoAead` |
+
+### 快速开始
+
+```pascal
+uses SysUtils, Z.Cipher;
+
+var
+  Key, Nonce, Plain, CipherText, Tag, Recovered: TBytes;
+  AEAD: ICryptoAead;
+begin
+  Key := TModernCrypto.SecureRandom(32);
+  Nonce := TModernCrypto.SecureRandom(12);
+  SetLength(Plain, 4);
+  Plain[0] := 1; Plain[1] := 2; Plain[2] := 3; Plain[3] := 4;
+
+  AEAD := TModernCrypto.CreateAead(caAES256GCM);
+  CipherText := AEAD.Seal(Key, Nonce, nil, Plain, Tag);
+  if not AEAD.Open(Key, Nonce, nil, Tag, CipherText, Recovered) then
+    raise Exception.Create('AEAD authentication failed');
+end;
+```
+
+后量子密钥封装与签名使用同一个门面：
+
+```pascal
+var
+  PK, SK, CT, SharedSecret, RecoveredSecret: TBytes;
+  Signature: TBytes;
+  OK: Boolean;
+begin
+  OK := TModernCrypto.MLKEM_KeyGen(caMLKEM768, PK, SK);
+  OK := OK and TModernCrypto.MLKEM_Encaps(caMLKEM768, PK, CT, SharedSecret);
+  OK := OK and TModernCrypto.MLKEM_Decaps(caMLKEM768, SK, CT, RecoveredSecret);
+
+  OK := OK and TModernCrypto.MLDSA_KeyGen(caMLDSA65, PK, SK);
+  OK := OK and TModernCrypto.MLDSA_Sign(caMLDSA65, SK, Plain, Signature);
+  OK := OK and TModernCrypto.MLDSA_Verify(caMLDSA65, PK, Plain, Signature);
+end;
+```
+
+### 验证与内建已知答案测试（KAT）
+
+发布自测入口为 `Z.Cipher.pas` 中的 `TestCoreCipher`。它会运行历史测试矩阵与现代已知答案测试（`ZModRunModernKAT`），并输出最终通过/失败汇总。当前验证结果：
+
+- **FPC 3.2.2（Windows x64）：** `Total tests: 997 / Passed: 997 / Failed: 0 / Overall: PASS`（约 16 秒）。
+- **Lazarus 4.8 `lazbuild`（Windows x64）：** `997 / 997 PASS`，KAT 期望值逐字节一致。
+- **Delphi 13（Windows x64）：** `997 / 997 PASS`，KAT 期望值逐字节一致。
+- **现代 KAT 覆盖：** SHA-256/512、SHA3-256/512、SHAKE128/256、BLAKE2b、SM3、HMAC-SHA256、HKDF-SHA256、PBKDF2-HMAC-SHA256、scrypt、Argon2id、AES-ECB/CTR/GCM、AES-GCM-SIV 128/256、Poly1305、ChaCha20-Poly1305、Ascon-Hash/AEAD128、SM3/SM4、SM4-GCM、X25519、Ed25519、SM2、ML-KEM 512/768/1024、ML-DSA 44/65/87、SLH-DSA SHA2-128f/SHAKE128f。
+- **负向测试：** 非法密钥、nonce、tag 长度被拒绝；被篡改的密文、tag、签名与 KEM 密文被拒绝；不支持的 AEAD 标识返回 `nil`。
+- **扩展测试：** SLH-DSA 全部 12 组参数通过确定性向量；每种 AEAD 完成 1,000 组随机往返；8 个 `TCompute` 并发工作线程同时执行 AES-128-GCM、ML-KEM-768、ML-DSA-44，8/8 全部成功。
+
+### 性能基线
+
+单线程 CPU 环境、FPC 3.2.2 `-O2`（Windows x64）实测。以下数据记录为回归基线，不构成跨硬件性能保证。AEAD 吞吐量按 64 KiB 明文计一次，对应 Seal + Open 一次组合。
+
+| 哈希 / MAC（32 KiB 输入） | 吞吐（MB/s） |
+|---|---:|
+| SHA-256 | 34.1 |
+| SHA-512 | 60.4 |
+| SHA3-256 | 53.9 |
+| SHA3-512 | 30.1 |
+| SHAKE128 | 60.2 |
+| SHAKE256 | 40.9 |
+| BLAKE2b-512 | 42.7 |
+| SM3 | 17.1 |
+| HMAC-SHA256 | 18.0 |
+| HMAC-SHA512 | 27.0 |
+| Ascon-Hash256 | 15.1 |
+
+| AEAD（64 KiB，Seal + Open） | 吞吐（MB/s） |
+|---|---:|
+| AES-128-GCM | 10.4 |
+| AES-192-GCM | 10.5 |
+| AES-256-GCM | 9.3 |
+| AES-128-GCM-SIV | 9.0 |
+| AES-256-GCM-SIV | 9.7 |
+| ChaCha20-Poly1305 | 12.8 |
+| Ascon-AEAD128 | 17.1 |
+| SM4-GCM | 6.1 |
+
+| 操作 / KDF | 参数 | 单次耗时 |
+|---|---|---:|
+| scrypt | N=1024, r=8, p=1 | 34.350 ms |
+| Argon2id | t=2, m=64 KiB, p=1 | 1.550 ms |
+| X25519 基点标量乘 | RFC 7748 base point | 2.425 ms |
+| Ed25519 签名 + 验签 | 32 字节消息 | 10.930 ms |
+| SM2 签名 + 验签 | SM3、默认 ID、32 字节密钥 | 13.140 ms |
+| ML-KEM-512 密钥生成+封装+解封装 | FIPS 203 | 1.567 ms |
+| ML-KEM-768 密钥生成+封装+解封装 | FIPS 203 | 2.600 ms |
+| ML-KEM-1024 密钥生成+封装+解封装 | FIPS 203 | 3.633 ms |
+| ML-DSA-44 签名 + 验签 | FIPS 204 | 10.950 ms |
+| ML-DSA-65 签名 + 验签 | FIPS 204 | 12.500 ms |
+| ML-DSA-87 签名 + 验签 | FIPS 204 | 15.650 ms |
+| SLH-DSA-SHA2-128f 签名 + 验签 | FIPS 205 | 460.500 ms |
+| SLH-DSA-SHAKE128f 签名 + 验签 | FIPS 205 | 359.500 ms |
 
 ---
 
@@ -110,7 +228,7 @@ CoreCipher 已在以下平台测试：
 
 ## 许可
 
-CoreCipher 以开源许可发布，详情请见仓库。
+CoreCipher 以 MIT 许可发布（见根目录 `LICENSE` 与 `LICENSE_OVERVIEW.md`）。历史组件保留各自的上游声明（例如 Blowfish 源自 mbed TLS 的 Apache-2.0 代码，MD5 汇编使用 MPL-2.0 / LGPL-3.0-or-later 双许可代码）。现代 2.0.0 套件为本仓库内纯 Object Pascal 实现。
 
 ---
 
@@ -121,6 +239,8 @@ CoreCipher 以开源许可发布，详情请见仓库。
 ## 项目依赖关系
 
 - 本仓库为独立项目，不声明对其他同族仓库的强制依赖；工具链、第三方组件、模型以及其他构建/运行要求见上文相应章节。
+- 现代套件仅依赖 `Source/` 中的 `Z.Core.pas` 与 `Z.Cipher.pas`（及其 `.inc` 伴随文件），不使用外部 C 库或运行时包。
+- 现代套件版本：`2.0.0`（`TModernCrypto.Version`）；已在 Windows x64 上通过 FPC 3.2.2、Lazarus 4.8、Delphi 13 验证；历史套件保留“支持的平台”章节所列平台支持。
 
 ---
 

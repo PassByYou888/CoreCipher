@@ -29,3 +29,17 @@
 - 本项目不是跨平台兼容性担保；跨平台使用前请在目标环境自行构建与测试。
 - 依赖外部二进制、DLL 或模型时，需同时满足其上游平台与许可要求。
 - 未列出的编译器版本或架构按 L3（源码可用、未记录实测）处理。
+---
+
+## 5. 2026-12-29 现代密码套件验证补充
+
+本节仅针对 2.0.0 现代密码套件（`TModernCrypto` / `ICryptoAead`）的实际构建与运行结果，历史套件的平台声明仍以上文与 README 为准。
+
+| 环境 | 级别 | 实测结果 |
+|---|---|---|
+| Windows x64 + FPC 3.2.2 | L1 | 编译并运行 `TestCoreCipher`：997/997 PASS |
+| Windows x64 + Lazarus 4.8 `lazbuild` | L1 | 编译并运行 `TestCoreCipher`：997/997 PASS |
+| Windows x64 + Delphi 13 | L1 | 编译并运行 `TestCoreCipher`：997/997 PASS |
+| Linux / macOS / ARM | L3 | 本轮未编译、未运行，按源码可用处理 |
+
+验证范围：内建 KAT（哈希、MAC、KDF、AES/GCM、GCM-SIV、ChaCha20-Poly1305、Ascon、SM3/SM4、X25519、Ed25519、SM2、ML-KEM、ML-DSA、SLH-DSA）、负向篡改/长度拒绝、SLH-DSA 12 组确定性向量、每 AEAD 1,000 组随机往返，以及 8 线程并发压力测试。
